@@ -1,0 +1,51 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Italian Recipes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="loadItalianRecipes()">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="italian.html" class="active">Italian</a>
+    <a href="chinese.html">Chinese</a>
+    <a href="mexican.html">Mexican</a>
+    <a href="american.html">American</a>
+  </nav>
+
+  <!-- Search Bar -->
+  <section class="search-section">
+    <input type="text" id="search-input" placeholder="Search Italian Recipes...">
+    <button onclick="searchRecipe()">Search</button>
+  </section>
+
+  <!-- Recipes -->
+  <section class="recipes-list">
+    <h2>Italian Recipes</h2>
+    <div id="recipes-container" class="recipes-container">
+      <!-- Recipe cards will be injected here by JS -->
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script>
+    function searchRecipe() {
+      let query = document.getElementById("search-input").value.toLowerCase();
+      let cards = document.querySelectorAll(".recipe-card");
+
+      cards.forEach(card => {
+        let title = card.querySelector("h3").innerText.toLowerCase();
+        if (title.includes(query)) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+  </script>
+</body>
+</html> {% endcomment %}

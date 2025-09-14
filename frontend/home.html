@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Recipe Project</title>
+  <link rel="stylesheet" href="css\style.css">
+</head>
+<body>
+
+  <!-- Header Navbar -->
+  <nav class="navbar">
+    <div class="logo">🍴 Food&Cook</div>
+    <ul class="nav-links">
+      <li><a href="#featured-dishes">Home ▼</a></li>
+      <li class="dropdown">
+        <a href="#">Recipes ▼</a>
+        <div class="mega-menu">
+          <div class="mega-section">
+            <h3>Cuisines</h3>
+            <ul>
+              <li><a href="recipes.html?cuisine=Italian">Italian</a></li>
+              <li><a href="recipes.html?cuisine=Chinese">Chinese</a></li>
+              <li><a href="recipes.html?cuisine=Mexican">Mexican</a></li>
+              <li><a href="recipes.html?cuisine=American">American</a></li>
+
+            </ul>
+          </div>
+          <div class="mega-section">
+            <h3>Recipe Types</h3>
+            <ul>
+              <li><a href="recipes.html?type=Breakfast">Breakfast</a></li>
+              <li><a href="recipes.html?type=Lunch">Lunch</a></li>
+              <li><a href="recipes.html?type=Dinner">Dinner</a></li>
+              <li><a href="recipes.html?type=Dessert">Dessert</a></li>
+              <li><a href="recipes.html?type=Snack">Snack</a></li>
+             
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li><a href="#subscribe">Subscribe ▼</a></li>
+      <li><a href="#">Blog ▼</a></li>
+      <li><a href="#">Shop ▼</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <img src="images/back.jpg" alt="Banner Image" class="hero-img">
+    <img src="images/logo_2.png" alt="Logo" class="hero-logo">
+  </section>
+
+  <!-- Featured Dishes -->
+  <section id="featured-dishes">
+    <h1>Our Featured Dishes</h1>
+    <div class="carousel">
+      <div class="carousel-container">
+        <div class="carousel-slide">
+
+          <div class="slide-item">
+            <img src="images/images.jpeg" alt="Breakfast">
+          </div>
+
+          <div class="slide-item">
+            <img src="images/pasta.jpeg" alt="Lunch">
+        
+          </div>
+
+          <div class="slide-item">
+            <img src="images/burger.jpg" alt="Dinner">
+          
+          </div>
+
+          <div class="slide-item">
+            <img src="images/tiramisu.jpg" alt="Dessert">
+          
+          </div>
+
+        </div>
+      </div>
+      <div class="carousel-dots"></div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="categories">
+    <h1>Categories</h1>
+    <div class="categories">
+      <div class="category-card"><img src="images/breakfast-icon.png"><p>Breakfast</p></div>
+      <div class="category-card"><img src="images/lunch-icon.png"><p>Lunch</p></div>
+      <div class="category-card"><img src="images/dinner-icon.png"><p>Dinner</p></div>
+      <div class="category-card"><img src="images/dessert-icon.png"><p>Dessert</p></div>
+    </div>
+  </section>
+
+  <!-- Subscribe Section -->
+  <section id="subscribe" class="subscribe">
+    <h2>Subscribe for New Recipes 🍴</h2>
+    <div class="subscribe-form">
+      <input type="email" placeholder="Enter your email">
+      <button>Subscribe</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 Food&Cook. By Dhara Dhuvaviya<br>All Rights Reserved.</p>
+  </footer>
+
+</body>
+
+<!-- Carousel Script -->
+<script>
+  const slide = document.querySelector('.carousel-slide');
+  const slides = document.querySelectorAll('.slide-item');
+  const dotsContainer = document.querySelector('.carousel-dots');
+  let counter = 0;
+
+  // Create dots dynamically
+  slides.forEach((_, i) => {
+    const dot = document.createElement('span');
+    if (i === 0) dot.classList.add('active');
+    dotsContainer.appendChild(dot);
+  });
+  const dots = document.querySelectorAll('.carousel-dots span');
+
+  function showSlide(index) {
+    if (index >= slides.length) counter = 0;
+    if (index < 0) counter = slides.length - 1;
+    slide.style.transform = `translateX(${-counter * 100}%)`;
+
+    // Update active dot
+    dots.forEach(dot => dot.classList.remove('active'));
+    dots[counter].classList.add('active');
+  }
+
+  // Dot click
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      counter = i;
+      showSlide(counter);
+    });
+  });
+
+  // Auto-slide every 4 seconds
+  setInterval(() => {
+    counter++;
+    showSlide(counter);
+  }, 4000);
+</script>
+
+</html> 

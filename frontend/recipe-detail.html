@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Detail</title>
+  <link rel="stylesheet" href="css/style.css">
+
+ <style>
+
+/* ===== Body & General Styling ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #fff5f2;
+    color: #3e2723;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    background: #fff8f2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ff7043;
+}
+
+.navbar a {
+    margin-left: 20px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: #e64a19;
+}
+
+/* ===== Container ===== */
+.container {
+    max-width: 900px;
+    margin: 60px auto;
+    background: #fff8f2;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    animation: fadeIn 0.6s ease;
+}
+
+/* ===== Recipe Image ===== */
+.recipe-img {
+    width: 100%;
+    max-height: 500px; /* prevents the image from being too tall */
+    height: auto;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    display: block;
+    object-fit: contain; /* keeps full image visible without blur */
+}
+
+/* ===== Title ===== */
+h1 {
+    color: #ff7043;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* ===== Recipe Details ===== */
+.details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    font-size: 1rem;
+}
+
+.details p {
+    margin: 8px 0;
+    flex: 1 1 45%;
+}
+
+/* ===== Ingredients & Steps ===== */
+.ingredients, .steps {
+    background: #fff3e0;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.ingredients h3, .steps h3 {
+    color: #ff7043;
+    border-bottom: 2px solid #ff7043;
+    display: inline-block;
+    padding-bottom: 3px;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.ingredients ul, .steps ol {
+    padding-left: 25px;
+    line-height: 1.6;
+}
+
+.steps ol li {
+    margin-bottom: 12px;
+}
+
+/* ===== Back Button ===== */
+.back-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #ff7043;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    text-align: center;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.back-btn:hover {
+    background: #e64a19;
+}
+
+/* ===== Footer ===== */
+footer.footer {
+    text-align: center;
+    padding: 20px;
+    background: #fff8f2;
+    margin-top: 50px;
+    font-size: 0.9rem;
+    color: #3e2723;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .details p { flex: 1 1 100%; }
+    .container { padding: 20px; margin: 40px 20px; }
+    .recipe-img { max-height: 400px; }
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 1.6rem; }
+    .ingredients h3, .steps h3 { font-size: 1.1rem; }
+    .back-btn { padding: 10px 20px; }
+    .recipe-img { max-height: 300px; }
+}
+
+</style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">🍴 Food&Cook</div>
+    <div>
+      <a href="home.html">Home</a>
+      <a href="recipes.html">All Recipes</a>
+    </div>
+  </nav>
+
+  <div class="container" id="recipe-container">
+    <p style="text-align:center;">Loading recipe...</p>
+  </div>
+
+  <footer class="footer">
+    <p>© 2025 Food&Cook. By Dhara Dhuvaviya<br>All Rights Reserved.</p>
+  </footer>
+
+<script>
+const container = document.getElementById('recipe-container');
+const recipeId = new URLSearchParams(window.location.search).get('id');
+
+if (!recipeId) {
+  container.innerHTML = '<p style="text-align:center; color:red;">Recipe ID not provided.</p>';
+} else {
+  // Fetch recipe and steps in parallel
+  Promise.all([
+    fetch(`http://localhost:5000/api/recipes/${recipeId}`).then(r => r.json()),
+    fetch(`http://localhost:5000/api/recipes/${recipeId}/steps`).then(r => r.json())
+  ])
+  .then(([recipe, steps]) => {
+    if (!recipe) {
+      container.innerHTML = '<p style="text-align:center;">Recipe not found.</p>';
+      return;
+    }
+
+    container.innerHTML = `
+      <img src="http://localhost:5000/${recipe.image}" alt="${recipe.title}" class="recipe-img">
+      <h1>${recipe.title}</h1>
+      <div class="details">
+        <p><strong>Cuisine:</strong> ${recipe.cuisine_name}</p>
+        <p><strong>Type:</strong> ${recipe.type_name}</p>
+        <p><strong>Description:</strong> ${recipe.description}</p>
+      </div>
+      <div class="ingredients">
+        <h3>Ingredients:</h3>
+        <ul>${recipe.ingredients.split(',').map(i => `<li>${i.trim()}</li>`).join('')}</ul>
+      </div>
+      <div class="steps">
+        <h3>Steps:</h3>
+        <ol>${steps.map(s => `<li>${s.description}</li>`).join('')}</ol>
+      </div>
+    `;
+  })
+  .catch(err => {
+    console.error(err);
+    container.innerHTML = '<p style="text-align:center; color:red;">Failed to load recipe.</p>';
+  });
+}
+</script>
+
+</body>
+</html>
