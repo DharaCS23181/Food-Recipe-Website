@@ -51,7 +51,7 @@ Food-Recipe-Project/
 
 1. Clone the repo
 
-   git clone https://github.com/your-username/food-recipe-project.git
+   git clone https://github.com/CS23181/food-recipe-project.git
    cd food-recipe-project
 
 2. Install dependencies
